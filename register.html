@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registrasi - Sistem Perpustakaan Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #F6FAFD 0%, #B3CFE5 50%, #4A7FA7 100%);
+      min-height: 100vh;
+    }
+    
+    .header-gradient {
+      background: linear-gradient(135deg, #B3CFE5 0%, #1A3D63 100%);
+      box-shadow: 0 4px 20px rgba(10, 25, 49, 0.15);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F6FAFD 100%);
+      backdrop-filter: blur(10px);
+    }
+    
+    .btn-gradient {
+      background: linear-gradient(135deg, #1A3D63 0%, #0A1931 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #0A1931 0%, #1A3D63 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 25, 49, 0.3);
+    }
+    
+    .floating-animation {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .input-focus {
+      transition: all 0.3s ease;
+    }
+    
+    .input-focus:focus {
+      border-color: #4A7FA7;
+      box-shadow: 0 0 0 3px rgba(74, 127, 167, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="header-gradient shadow-xl">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center">
+          <img src="assets/logo.png" alt="Logo" class="w-36 h-12 object-contain" />
+        </div>
+      </div>
+      <nav class="flex space-x-3">
+        <a href="index.html" class="glass-effect px-6 py-2.5 text-sm rounded-xl text-white hover:bg-white/20 transition-all duration-300 font-medium">
+          <i class="fas fa-home mr-2"></i>Beranda
+        </a>
+        <a href="login.html" class="bg-white text-blue-900 px-6 py-2.5 text-sm rounded-xl font-semibold hover:bg-blue-100 transition-all duration-300 shadow-lg">
+          <i class="fas fa-sign-in-alt mr-2"></i>Login
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow flex items-center justify-center px-6 py-12">
+    <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Left Side -->
+      <div class="text-center lg:text-left space-y-8">
+        <div class="floating-animation">
+          <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-white/30">
+            <div class="w-32 h-32 mx-auto lg:mx-0 bg-gradient-to-br from-blue-600 to-blue-900 rounded-full flex items-center justify-center shadow-2xl">
+              <i class="fas fa-user-plus text-white text-5xl"></i>
+            </div>
+            <h2 class="text-4xl font-black text-white mt-6 leading-tight">
+              Bergabung dengan<br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white">
+                Komunitas Pembaca
+              </span>
+            </h2>
+            <p class="text-blue-100 text-lg mt-4 font-medium leading-relaxed">
+              Daftarkan diri Anda sekarang dan nikmati akses ke ribuan koleksi buku digital berkualitas tinggi.
+            </p>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="glass-effect rounded-2xl p-4 text-center">
+            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fas fa-book text-white text-lg"></i>
+            </div>
+            <p class="text-white font-semibold text-sm">Koleksi Lengkap</p>
+          </div>
+          <div class="glass-effect rounded-2xl p-4 text-center">
+            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fas fa-clock text-white text-lg"></i>
+            </div>
+            <p class="text-white font-semibold text-sm">Akses 24/7</p>
+          </div>
+          <div class="glass-effect rounded-2xl p-4 text-center">
+            <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fas fa-download text-white text-lg"></i>
+            </div>
+            <p class="text-white font-semibold text-sm">Download Gratis</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Registration Form -->
+      <div class="card-gradient rounded-3xl shadow-2xl border border-white/20 p-8 transform transition-all duration-300">
+        <div class="text-center mb-8">
+          <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-900 rounded-2xl flex items-center justify-center mx-auto shadow-lg">
+            <i class="fas fa-user-edit text-white text-2xl"></i>
+          </div>
+          <h1 class="text-4xl font-black text-gray-800 mt-4">Daftar Akun</h1>
+          <p class="text-gray-600 mt-2 font-medium">Isi data diri Anda untuk bergabung</p>
+        </div>
+
+        <div id="errorContainer" class="hidden bg-red-50 border-l-4 border-red-500 rounded-xl p-4 mb-6 shadow-sm">
+          <div class="flex items-center">
+            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3">
+              <i class="fas fa-exclamation-triangle text-red-600"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-red-800">Registrasi Gagal</h3>
+              <p class="text-red-600 text-sm" id="errorText">Periksa kembali data yang dimasukkan</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="registrationForm" class="space-y-6">
+          <div class="form-grid">
+            <div class="space-y-3">
+              <label for="name" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-user mr-2 text-blue-600"></i>Nama Lengkap
+              </label>
+              <div class="relative">
+                <input id="name" type="text" placeholder="Nama lengkap" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-id-card text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label for="npm" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-id-card mr-2 text-blue-600"></i>NPM
+              </label>
+              <div class="relative">
+                <input id="npm" type="text" placeholder="Masukkan NPM" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-hashtag text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="space-y-3">
+              <label for="email" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-envelope mr-2 text-blue-600"></i>Email
+              </label>
+              <div class="relative">
+                <input id="email" type="email" placeholder="Contoh: user@domain.com" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-envelope text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label for="no_hp" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-phone mr-2 text-blue-600"></i>Nomor HP
+              </label>
+              <div class="relative">
+                <input id="no_hp" type="text" placeholder="Contoh: 08123456789" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-mobile-alt text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="space-y-3">
+              <label for="username" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-at mr-2 text-blue-600"></i>Username
+              </label>
+              <div class="relative">
+                <input id="username" type="text" placeholder="Username unik" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-user-check text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label for="password" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-lock mr-2 text-blue-600"></i>Password
+              </label>
+              <div class="relative">
+                <input id="password" type="password" placeholder="Kata sandi kuat" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-eye-slash text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="space-y-3">
+              <label for="address" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-map-marker-alt mr-2 text-blue-600"></i>Alamat
+              </label>
+              <div class="relative">
+                <input id="address" type="text" placeholder="Masukkan alamat lengkap" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-home text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label for="birthplace_dob" class="block text-sm font-semibold text-gray-700">
+                <i class="fas fa-calendar-alt mr-2 text-blue-600"></i>Tempat, Tanggal Lahir
+              </label>
+              <div class="relative">
+                <input id="birthplace_dob" type="text" placeholder="Contoh: Jakarta, 2000-01-01" required
+                  class="input-focus w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none bg-white/80" />
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-birthday-cake text-blue-500"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-gradient w-full text-white py-4 rounded-2xl font-bold text-lg transition-all duration-300 shadow-lg">
+            <i class="fas fa-user-plus mr-2"></i>Daftar Sekarang
+          </button>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+          <p class="text-gray-600 font-medium">
+            Sudah memiliki akun? 
+            <a href="login.html" class="text-blue-600 font-bold hover:text-blue-800 transition-all duration-300 inline-flex items-center">
+              Login di sini
+              <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-blue-900 to-blue-800 text-white mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-12 text-center">
+      <p class="text-blue-300 text-sm">
+        © 2024 EduVerse. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Redirect if already logged in
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (token && user) {
+      if (user.role === 'admin') {
+        window.location.href = 'DashboardAdmin/dashboardAdmin.php';
+      } else {
+        window.location.href = 'DashboardMember/dashboardMember.php';
+      }
+    }
+
+    document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const nameInput = document.getElementById('name').value.trim();
+      const npmInput = document.getElementById('npm').value.trim();
+      const emailInput = document.getElementById('email').value.trim();
+      const hpInput = document.getElementById('no_hp').value.trim();
+      const usernameInput = document.getElementById('username').value.trim();
+      const passwordInput = document.getElementById('password').value;
+      const addressInput = document.getElementById('address').value.trim();
+      const ttlInput = document.getElementById('birthplace_dob').value.trim();
+      
+      const errorContainer = document.getElementById('errorContainer');
+      const errorText = document.getElementById('errorText');
+
+      errorContainer.classList.add('hidden');
+
+      try {
+        const response = await fetch('http://localhost:5000/api/auth/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            nama: nameInput,
+            npm: npmInput,
+            username: usernameInput,
+            password: passwordInput,
+            alamat: addressInput,
+            ttl: ttlInput,
+            email: emailInput,
+            no_hp: hpInput
+          })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.status === 'success') {
+          alert('Registrasi berhasil! Silakan login.');
+          window.location.href = 'login.html';
+        } else {
+          errorText.textContent = result.message || 'Registrasi gagal. Coba hubungi administrator.';
+          errorContainer.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorText.textContent = 'Koneksi ke server API gagal. Pastikan backend ExpressJS berjalan.';
+        errorContainer.classList.remove('hidden');
+        console.error('Registration Fetch Error:', err);
+      }
+    });
+  </script>
+</body>
+</html>

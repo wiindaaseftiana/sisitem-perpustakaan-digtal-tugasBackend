@@ -1,0 +1,236 @@
+/* style.css */
+
+/* Warna Palet */
+:root {
+  --lightest: #F0F3FA;
+  --lighter: #D5DEEF;
+  --light: #B1C9EF;
+  --medium: #8AAEE0;
+  --dark: #638ECB;
+  --darkest: #395886;
+}
+
+/* Font & Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--lightest);
+  color: var(--darkest);
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Header */
+header {
+  border-bottom: 2px solid var(--medium);
+  background-color: var(--light);
+  padding: 1rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+header .logo-img {
+  width: 130px !important;
+  height: 55px !important;
+  object-fit: contain;
+}
+
+nav a {
+  border: 1.5px solid var(--darkest);
+  color: var(--darkest);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background-color: var(--darkest);
+  color: white;
+}
+
+/* Main Section */
+main {
+  padding: 3rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+main h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--darkest);
+}
+
+main p {
+  color: var(--dark);
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+main a {
+  background-color: var(--darkest);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+}
+
+main a:hover {
+  background-color: var(--medium);
+}
+
+.dashboard-logo-container {
+  background-color: var(--lighter);
+  border: 2px solid var(--medium);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 400px;
+}
+
+/* Layanan Kami */
+section {
+  background-color: var(--lighter);
+  padding: 3rem 1.5rem;
+}
+
+section h2 {
+  text-align: center;
+  color: var(--darkest);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background-color: white;
+  border: 1.5px solid var(--light);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(57, 88, 134, 0.15);
+}
+
+.card h3 {
+  color: var(--darkest);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: var(--medium);
+  margin-bottom: 1.5rem;
+}
+
+.card button {
+  background-color: var(--darkest);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.card button:hover {
+  background-color: var(--medium);
+}
+
+/* Footer */
+footer {
+  border-top: 2px solid var(--medium);
+  padding: 2rem 1.5rem;
+  background-color: var(--lightest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+footer .social-links {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+footer a {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--darkest);
+  color: var(--darkest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+footer a:hover {
+  background-color: var(--darkest);
+  color: white;
+}
+
+footer .text {
+  color: var(--darkest);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  main h1 {
+    font-size: 2rem;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .dashboard-logo-container {
+    margin-top: 2rem;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Perpustakaan Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .hover-zoom:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .button-hover {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button-hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .button-hover:hover::before {
+      left: 100%;
+    }
+
+    .button-hover:hover {
+      background-color: #102A43;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(30, 64, 175, 0.3);
+    }
+
+    .header-gradient {
+      background: linear-gradient(135deg, #B3CFE5 0%, #1E40AF 100%);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #F6F9FC 0%, #DBEAFE 50%, #B3CFE5 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-gradient {
+      background: linear-gradient(135deg, #DBEAFE 0%, #1E40AF 100%);
+    }
+
+    .card-gradient {
+      background: linear-gradient(135deg, #DBEAFE 0%, #F6F9FC 100%);
+      position: relative;
+    }
+
+    .card-gradient::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1E40AF, #B3CFE5);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(1deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .stats-card {
+      background: linear-gradient(135deg, #1E40AF 0%, #102A43 100%);
+      color: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(30, 64, 175, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-left: 4px solid #1E40AF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(30, 64, 175, 0.05), transparent);
+      transition: left 0.6s;
+    }
+
+    .feature-card:hover::before {
+      left: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateX(8px) translateY(-5px);
+      box-shadow: 0 20px 40px rgba(30, 64, 175, 0.15);
+      border-left-color: #B3CFE5;
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 1s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .slide-in-right {
+      animation: slideInRight 1s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .typewriter {
+      overflow: hidden;
+      border-right: 3px solid #1E40AF;
+      white-space: nowrap;
+      animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: #1E40AF }
+    }
+
+    .glow {
+      box-shadow: 0 0 20px rgba(30, 64, 175, 0.3);
+    }
+
+    .hover-lift {
+      transition: all 0.3s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .floating-shapes {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-shape {
+      position: absolute;
+      background: rgba(179, 207, 229, 0.1);
+      border-radius: 50%;
+      animation: floatShape 20s infinite linear;
+    }
+
+    @keyframes floatShape {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-1000px) rotate(360deg); }
+    }
+
+    .dashboard-mockup {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border-radius: 20px;
+      box-shadow: 
+        0 20px 40px rgba(30, 64, 175, 0.15),
+        0 0 0 1px rgba(30, 64, 175, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dashboard-mockup::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1E40AF, #B3CFE5, #1E40AF);
+    }
+
+    .icon-float {
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.1); }
+    }
+
+    .text-glow {
+      text-shadow: 0 0 20px rgba(30, 64, 175, 0.3);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #1E40AF, #B3CFE5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="bg-[#F6F9FC] text-[#102A43]">
+
+   <!-- Header -->
+  <header class="header-gradient shadow-2xl sticky top-0 z-50 fade-in">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <img src="assets/logo.png" alt="Logo Perpustakaan Digital" class="h-12 object-contain hover-lift transition-all duration-300" />
+      </div>
+      <div id="navButtons" class="space-x-4 flex items-center">
+        <a href="login.html" class="px-6 py-3 rounded-xl bg-white text-[#1E40AF] font-semibold shadow-lg button-hover glow">
+          <i class="fas fa-sign-in-alt mr-2"></i>Login
+        </a>
+        <a href="register.html" class="px-6 py-3 rounded-xl bg-[#1E40AF] text-white font-semibold shadow-lg button-hover glow">
+          <i class="fas fa-user-plus mr-2"></i>Daftar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-gradient fade-in min-h-screen w-full flex items-center relative overflow-hidden">
+    <!-- Floating Shapes Background -->
+    <div class="floating-shapes">
+      <div class="floating-shape w-20 h-20 top-10 left-10" style="animation-delay: 0s;"></div>
+      <div class="floating-shape w-32 h-32 top-20 right-20" style="animation-delay: 2s;"></div>
+      <div class="floating-shape w-16 h-16 bottom-20 left-20" style="animation-delay: 4s;"></div>
+      <div class="floating-shape w-24 h-24 bottom-10 right-10" style="animation-delay: 6s;"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col-reverse md:flex-row items-center gap-12 w-full relative z-10">
+      <!-- Text -->
+      <div class="flex-1 text-center md:text-left slide-in-left">
+        <h1 class="text-5xl md:text-7xl font-bold text-[#102A43] mb-6 leading-tight">
+          Temukan Buku Favorit<br />Secara <span class="gradient-text typewriter">Digital</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-[#1E40AF] mb-6 leading-relaxed">
+          <i class="fas fa-bolt text-yellow-500 mr-2 icon-float"></i>
+          Sistem Perpustakaan Digital memudahkan Anda untuk mencari, meminjam, dan membaca buku secara online dengan cepat dan efisien.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-5 justify-center md:justify-start">
+          <a href="login.html" class="group px-8 py-4 rounded-xl bg-[#1E40AF] text-white font-semibold shadow-2xl button-hover glow flex items-center justify-center">
+            <i class="fas fa-search mr-3 group-hover:scale-110 transition-transform"></i>
+            Jelajahi Koleksi
+          </a>
+        </div>
+      </div>
+      
+      <!-- Dashboard Mockup -->
+      <div class="flex-1 slide-in-right">
+        <div class="relative">
+          <div class="dashboard-mockup w-full max-w-[550px] mx-auto p-6 floating">
+            <div class="flex items-center mb-6">
+              <div class="flex space-x-2">
+                <div class="w-3 h-3 rounded-full bg-red-500 hover:scale-110 transition-transform cursor-pointer"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500 hover:scale-110 transition-transform cursor-pointer"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500 hover:scale-110 transition-transform cursor-pointer"></div>
+              </div>
+              <div class="flex-1 text-center">
+                <span class="text-sm font-semibold text-[#1E40AF]">Dashboard Perpustakaan</span>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 mb-6">
+              <div class="bg-gradient-to-br from-[#DBEAFE] to-[#B3CFE5] rounded-xl p-4 text-center hover-lift transition-all duration-300">
+                <i class="fas fa-book text-[#1E40AF] text-2xl mb-2 icon-float"></i>
+                <p class="text-sm font-semibold text-[#102A43]">Koleksi</p>
+                <p class="text-xs text-[#1E40AF] mt-1">10K+ Buku</p>
+              </div>
+              <div class="bg-gradient-to-br from-[#DBEAFE] to-[#B3CFE5] rounded-xl p-4 text-center hover-lift transition-all duration-300">
+                <i class="fas fa-users text-[#1E40AF] text-2xl mb-2 icon-float" style="animation-delay: 0.5s;"></i>
+                <p class="text-sm font-semibold text-[#102A43]">Pengguna</p>
+                <p class="text-xs text-[#1E40AF] mt-1">5K+ Aktif</p>
+              </div>
+              <div class="bg-gradient-to-br from-[#DBEAFE] to-[#B3CFE5] rounded-xl p-4 text-center hover-lift transition-all duration-300">
+                <i class="fas fa-chart-bar text-[#1E40AF] text-2xl mb-2 icon-float" style="animation-delay: 1s;"></i>
+                <p class="text-sm font-semibold text-[#102A43]">Statistik</p>
+                <p class="text-xs text-[#1E40AF] mt-1">Real-time</p>
+              </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-[#F6F9FC] to-[#DBEAFE] rounded-xl p-5">
+              <div class="flex items-center mb-4">
+                <div class="w-10 h-10 bg-gradient-to-r from-[#1E40AF] to-[#B3CFE5] rounded-full flex items-center justify-center text-white mr-4 pulse">
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-[#102A43] text-lg">Buku Terpopuler</p>
+                  <p class="text-sm text-[#1E40AF]">5.000+ pembaca bulan ini</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistik -->
+  <section class="py-20 bg-white fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl md:text-6xl font-bold text-center text-[#102A43] mb-6">
+        Dalam <span class="gradient-text">Angka</span>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="stats-card p-8 text-center hover-lift">
+          <div class="text-5xl mb-4 relative z-10">
+            <i class="fas fa-book icon-float"></i>
+          </div>
+          <h3 class="text-4xl font-bold mb-3 relative z-10">10,000+</h3>
+          <p class="text-[#DBEAFE] font-medium relative z-10">Judul Buku</p>
+        </div>
+        <div class="stats-card p-8 text-center hover-lift">
+          <div class="text-5xl mb-4 relative z-10">
+            <i class="fas fa-users icon-float" style="animation-delay: 0.5s;"></i>
+          </div>
+          <h3 class="text-4xl font-bold mb-3 relative z-10">5,000+</h3>
+          <p class="text-[#DBEAFE] font-medium relative z-10">Pengguna Aktif</p>
+        </div>
+        <div class="stats-card p-8 text-center hover-lift">
+          <div class="text-5xl mb-4 relative z-10">
+            <i class="fas fa-download icon-float" style="animation-delay: 1s;"></i>
+          </div>
+          <h3 class="text-4xl font-bold mb-3 relative z-10">50,000+</h3>
+          <p class="text-[#DBEAFE] font-medium relative z-10">Unduhan Bulanan</p>
+        </div>
+        <div class="stats-card p-8 text-center hover-lift">
+          <div class="text-5xl mb-4 relative z-10">
+            <i class="fas fa-star icon-float" style="animation-delay: 1.5s;"></i>
+          </div>
+          <h3 class="text-4xl font-bold mb-3 relative z-10">4.8/5</h3>
+          <p class="text-[#DBEAFE] font-medium relative z-10">Rating Pengguna</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan Kami -->
+  <section class="py-20 bg-gradient-to-b from-[#F6F9FC] to-[#DBEAFE] fade-in">
+    <div class="max-w-7xl mx-auto px-6 py-16 w-full">
+      <h2 class="text-5xl md:text-6xl font-bold text-center text-[#102A43] mb-6">
+        Layanan <span class="gradient-text">Kami</span>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card-gradient rounded-3xl shadow-2xl p-10 text-center hover:shadow-3xl transition-all duration-500 feature-card">
+          <div class="text-6xl text-[#1E40AF] mb-6">
+            <i class="fas fa-cogs icon-float"></i>
+          </div>
+          <h3 class="text-3xl font-bold text-[#102A43] mb-4">Fitur Admin</h3>
+          <p class="text-gray-700 mb-8 text-lg leading-relaxed">Dashboard khusus untuk admin agar dapat mengelola pengguna, buku, serta laporan dengan mudah dan efisien.</p>
+        </div>
+        <div class="card-gradient rounded-3xl shadow-2xl p-10 text-center hover:shadow-3xl transition-all duration-500 feature-card">
+          <div class="text-6xl text-[#1E40AF] mb-6">
+            <i class="fas fa-globe icon-float" style="animation-delay: 0.5s;"></i>
+          </div>
+          <h3 class="text-3xl font-bold text-[#102A43] mb-4">Akses Mudah</h3>
+          <p class="text-gray-700 mb-8 text-lg leading-relaxed">Dapat diakses 24/7 dari berbagai perangkat tanpa hambatan. Belajar dan membaca kapan saja, di mana saja.</p>
+        </div>
+        <div class="card-gradient rounded-3xl shadow-2xl p-10 text-center hover:shadow-3xl transition-all duration-500 feature-card">
+          <div class="text-6xl text-[#1E40AF] mb-6">
+            <i class="fas fa-book-open icon-float" style="animation-delay: 1s;"></i>
+          </div>
+          <h3 class="text-3xl font-bold text-[#102A43] mb-4">Koleksi Buku</h3>
+          <p class="text-gray-700 mb-8 text-lg leading-relaxed">Koleksi buku digital lengkap dari berbagai kategori dan genre. Temukan buku yang kamu suka dengan cepat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-gradient py-16 fade-in text-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="text-lg">© 2026 EduVerse. Semua Hak Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Check if user is logged in
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    if (token && user) {
+      const navButtons = document.getElementById('navButtons');
+      const dashboardUrl = user.role === 'admin' ? 'DashboardAdmin/dashboardAdmin.html' : 'DashboardMember/dashboardMember.html';
+      
+      navButtons.innerHTML = `
+        <span class="text-white font-semibold mr-2"><i class="fas fa-user-circle mr-1"></i> ${user.nama}</span>
+        <a href="${dashboardUrl}" class="px-6 py-3 rounded-xl bg-white text-[#1E40AF] font-bold shadow-lg button-hover glow">
+          Dashboard
+        </a>
+        <button id="logoutBtn" class="px-6 py-3 rounded-xl bg-[#1E40AF] text-white font-bold shadow-lg button-hover glow">
+          Keluar
+        </button>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.reload();
+      });
+    }
+  </script>
+</body>
+</html>
